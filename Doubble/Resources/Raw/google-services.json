@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "581997901117",
+    "project_id": "doubble-7e330",
+    "storage_bucket": "doubble-7e330.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:581997901117:android:f08b59c6a3ef3a7fccc154",
+        "android_client_info": {
+          "package_name": "com.meitar.doubble"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB529vDDa7FgALjOqEva0zaVLK7TEBBKi8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

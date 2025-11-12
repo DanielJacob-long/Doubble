@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Doubble.Views.AuthPage"
+             xmlns:m="clr-namespace:Doubble.Models"
+             xmlns:vm="clr-namespace:Doubble.ViewModels"
+             x:DataType="vm:AuthVM"
+             Title="AuthPage">
+    <Grid>
+        <toolkit:MediaElement
+        ShouldAutoPlay="True"
+        ShouldLoopPlayback="True"
+        ShouldShowPlaybackControls="False"
+        Aspect="AspectFill"
+        Volume="0"
+        Source="embed://gif.mp4" />
+
+        <Label Text="WELCOME"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Start"
+                   FontFamily="BebasNeue"
+                   FontSize="58"
+                   FontAttributes="Bold"
+                   TextColor="#808552BF"
+                   Margin="0,40,0,0"/>
+
+        <StackLayout Grid.Row="1"/>
+
+        <VerticalStackLayout Grid.Row="2"
+                                 Spacing="20"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="End" 
+                            Margin="0,0,0,40">
+
+            <Button Text="Login"
+                        WidthRequest="200"
+                        HeightRequest="50"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        CornerRadius="25"
+                        BackgroundColor="#E68552BF"
+                        TextColor="#FFFFFF90"
+                        Command="{Binding NevToLoginCommand}"/>
+
+            <Button Text="Register"
+                        WidthRequest="200"
+                        HeightRequest="50"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        BackgroundColor="#E68552BF"
+                        TextColor="#FFFFFF90"
+                        Command="{Binding NevToRegisterCommand}"/>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Doubble.Views.RegisterPage"
+             Title="RegisterPage"
+             xmlns:m="clr-namespace:Doubble.Models"
+             xmlns:vm="clr-namespace:Doubble.ViewModels"
+             x:DataType="vm:RegisterVM"         BackgroundColor="#BD87CD">
+    <Grid RowSpacing="0" ColumnSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <VerticalStackLayout Spacing="25" Margin="10">
+        <Label
+                    FontFamily="BebasNeue"
+                    FontSize="98"
+                    FontAttributes="Bold"
+                    TextColor="#90FFD73A"
+                    Margin="0,30,0,0" 
+                    HorizontalOptions="Center" Text="{x:Static m:Strings.RegisterTitle}" />
+            <Entry FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.NamePlaceHolder}"  PlaceholderColor="#A55EB9" Text="{Binding Name}"/>
+            <Entry  FontSize="18" FontAttributes="Bold" TextColor="White"  Placeholder="{x:Static m:Strings.UserNamePlaceHolder}" PlaceholderColor="#A55EB9" Text="{Binding UserName}"/>
+            <Entry  FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.EmailPlaceHolder}" PlaceholderColor="#A55EB9"  Text="{Binding Email}"/>
+            <Entry FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.PasswordPlaceHolder}" PlaceholderColor="#A55EB9" ClearButtonVisibility="WhileEditing" Text="{Binding Password}"/>
+            <Button  WidthRequest="200"
+                    HeightRequest="50"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    BackgroundColor="#FFF2BD"
+                    TextColor="#FFD73A"
+                     Text="{x:Static m:Strings.Register}" 
+                     Command="{Binding RegisterCommand}"/>
+    </VerticalStackLayout>
+   
+    <Image Grid.Row="2"
+      Source="dhand_circle.png"
+      Aspect="AspectFit"
+      HorizontalOptions="Fill"
+      VerticalOptions="Fill" />
+    </Grid>
+</ContentPage>
