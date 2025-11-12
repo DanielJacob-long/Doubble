@@ -16,7 +16,7 @@ namespace Doubble.ModelsLogic
             fbd.CreateUserWithEmailAndPasswordAsync(Email, Password, Name, OnComplete);
             Preferences.Set(Keys.NameKey, Name);
             Preferences.Set(Keys.UserNameKey, UserName);
-            Preferences.Set(Keys.EmailKey, Email);
+            Preferences.Set(Keys.EmailKey, Email); 
             Preferences.Set(Keys.PasswordKey, Password);
         }
 

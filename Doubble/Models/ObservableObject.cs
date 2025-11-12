@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Doubble.ViewModels;
 
 namespace Doubble.Models
 {
@@ -11,4 +12,5 @@ namespace Doubble.Models
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
+
 }

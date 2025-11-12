@@ -27,9 +27,9 @@ namespace Doubble.ViewModels
             get => user.UserName;
             set
             {
-                if (user.Name != value)
+                if (user.UserName != value)
                 {
-                    user.Name = value;
+                    user.UserName = value;
                     (RegisterCommand as Command)?.ChangeCanExecute();
                 }
             }
@@ -55,18 +55,43 @@ namespace Doubble.ViewModels
                 if (user.Password != value)
                 {
                     user.Password = value;
+                    OnPropertyChanged(nameof(Password));
                     (RegisterCommand as Command)?.ChangeCanExecute();
                 }
             }
         }
-        public bool IsPassword { get; set; } = true;
+        private bool isPassword = true;
+        public bool IsPassword
+        {
+            get => isPassword;
+            set
+            {
+                if (isPassword == value) return;
+                isPassword = value;
+                OnPropertyChanged(nameof(IsPassword));
+                OnPropertyChanged(nameof(EyeIconGlyph));
+            }
+        }
+
+        public string EyeIconGlyph => IsPassword ? "\ue8f4" : "\ue8f5"; // 👁️ glyphs של visibility / visibility_off
 
         public RegisterVM()
         {
             RegisterCommand = new Command(Register, CanRegister);
-            ToggleIsPasswordCommand = new Command(ToggleIsPassword);
+            ToggleIsPasswordCommand = new Command(() => IsPassword = !IsPassword);
             user.OnAuthComplete += OnAuthComplete;
         }
+        //public RegisterVM()
+        //{
+        //    ToggleIsPasswordCommand = new Command(() => IsPassword = !IsPassword);
+        //}
+
+        //public RegisterVM()
+        //{
+        //    RegisterCommand = new Command(Register, CanRegister);
+        //    ToggleIsPasswordCommand = new Command(ToggleIsPassword);
+        //    user.OnAuthComplete += OnAuthComplete;
+        //}
 
         private bool CanRegister(object arg)
         {

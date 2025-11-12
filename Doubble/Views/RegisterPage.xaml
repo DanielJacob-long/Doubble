@@ -5,14 +5,15 @@
              Title="RegisterPage"
              xmlns:m="clr-namespace:Doubble.Models"
              xmlns:vm="clr-namespace:Doubble.ViewModels"
-             x:DataType="vm:RegisterVM"         BackgroundColor="#BD87CD">
+             x:DataType="vm:RegisterVM"
+             BackgroundColor="#BD87CD">
     <Grid RowSpacing="0" ColumnSpacing="0">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <VerticalStackLayout Spacing="25" Margin="10">
+        <VerticalStackLayout Spacing="25" Grid.RowSpan="3" ZIndex="2" Margin="10">
         <Label
                     FontFamily="BebasNeue"
                     FontSize="98"
@@ -23,7 +24,35 @@
             <Entry FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.NamePlaceHolder}"  PlaceholderColor="#A55EB9" Text="{Binding Name}"/>
             <Entry  FontSize="18" FontAttributes="Bold" TextColor="White"  Placeholder="{x:Static m:Strings.UserNamePlaceHolder}" PlaceholderColor="#A55EB9" Text="{Binding UserName}"/>
             <Entry  FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.EmailPlaceHolder}" PlaceholderColor="#A55EB9"  Text="{Binding Email}"/>
-            <Entry FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.PasswordPlaceHolder}" PlaceholderColor="#A55EB9" ClearButtonVisibility="WhileEditing" Text="{Binding Password}"/>
+           
+            <Grid>
+                <Entry
+        Text="{Binding Password, Mode=TwoWay}"
+        IsPassword="{Binding IsPassword}"
+        Placeholder="{x:Static m:Strings.PasswordPlaceHolder}"
+        PlaceholderColor="#A55EB9"
+        TextColor="White"
+        ReturnType="Done"
+        FontSize="18"
+        FontAttributes="Bold"
+        ClearButtonVisibility="WhileEditing"
+        Margin="0,0,40,0" />
+
+                <ImageButton
+        BackgroundColor="Transparent"
+        WidthRequest="32"
+        HeightRequest="32"
+        HorizontalOptions="End"
+        VerticalOptions="Center"
+        Command="{Binding ToggleIsPasswordCommand}">
+                    <ImageButton.Source>
+                        <FontImageSource
+                Glyph="{Binding EyeIconGlyph}"
+                FontFamily="MaterialSymbols"
+                Color="White" />
+                    </ImageButton.Source>
+                </ImageButton>
+            </Grid>
             <Button  WidthRequest="200"
                     HeightRequest="50"
                     FontSize="22"
@@ -35,10 +64,11 @@
                      Command="{Binding RegisterCommand}"/>
     </VerticalStackLayout>
    
-    <Image Grid.Row="2"
-      Source="dhand_circle.png"
-      Aspect="AspectFit"
-      HorizontalOptions="Fill"
-      VerticalOptions="Fill" />
+            <Image Grid.Row="2"
+              Source="dhand_circle.png"
+              Aspect="AspectFit"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              InputTransparent="True" />
     </Grid>
 </ContentPage>
