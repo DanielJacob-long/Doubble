@@ -4,7 +4,7 @@ using Doubble.ViewModels;
 
 namespace Doubble.Models
 {
-    partial class ObservableObject : INotifyPropertyChanged
+    public partial class ObservableObject : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

@@ -4,7 +4,7 @@ using System.Windows.Input;
 
 namespace Doubble.ViewModels
 {
-    internal class RegisterVM : ObservableObject
+    public partial class RegisterVM : ObservableObject
     {
         private readonly User user = new();
         public ICommand RegisterCommand { get; }

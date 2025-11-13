@@ -1,10 +1,9 @@
 ﻿using Doubble.Models;
 using Doubble.ModelsLogic;
 using System.Windows.Input;
-
 namespace Doubble.ViewModels
 {
-    internal class LoginVM : ObservableObject
+    public partial class LoginVM : ObservableObject
     {
         private User user = new();
         public ICommand LoginCommand { get; }
@@ -16,6 +15,7 @@ namespace Doubble.ViewModels
             set
             {
                 user.UserName = value;
+                OnPropertyChanged(nameof(Password));
                 (LoginCommand as Command)?.ChangeCanExecute();
             }
         }
@@ -25,6 +25,7 @@ namespace Doubble.ViewModels
             set
             {
                 user.Password = value;
+                OnPropertyChanged(nameof(Password));
                 (LoginCommand as Command)?.ChangeCanExecute();
             }
         }

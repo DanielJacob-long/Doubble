@@ -16,7 +16,7 @@
         Volume="0"
         Source="embed://gif.mp4" />
 
-        <Label Text="WELCOME"
+        <Label Text="{x:Static m:Strings.Welcome}"
                    HorizontalOptions="Center"
                    VerticalOptions="Start"
                    FontFamily="BebasNeue"
@@ -33,7 +33,7 @@
                                  VerticalOptions="End" 
                             Margin="0,0,0,40">
 
-            <Button Text="Login"
+            <Button Text="{x:Static m:Strings.Login}"
                         WidthRequest="200"
                         HeightRequest="50"
                         FontAttributes="Bold"
@@ -43,7 +43,7 @@
                         TextColor="#FFFFFF90"
                         Command="{Binding NevToLoginCommand}"/>
 
-            <Button Text="Register"
+            <Button Text="{x:Static m:Strings.RegisterTitle}"
                         WidthRequest="200"
                         HeightRequest="50"
                         FontSize="18"

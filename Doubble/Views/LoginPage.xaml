@@ -13,7 +13,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <VerticalStackLayout Spacing="25" Margin="10">
+        <VerticalStackLayout Spacing="25" Grid.RowSpan="2" ZIndex="2" Margin="10">
             <Label
                     FontFamily="BebasNeue"
                     FontSize="98"
@@ -23,7 +23,7 @@
                     HorizontalOptions="Center"
                     Text="{x:Static m:Strings.Login}" />
             <Entry  FontSize="18" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.UserNamePlaceHolder}" PlaceholderColor="#A55EB9" Text="{Binding UserName}"/>
-            <Entry  FontSize="18" IsPassword="{Binding IsPassword}" ReturnType="Done" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.PasswordPlaceHolder}" PlaceholderColor="#A55EB9" ClearButtonVisibility="WhileEditing" Text="{Binding Password}"/>
+            <Entry  FontSize="18" IsPassword="{Binding IsPassword}" ReturnType="Done" FontAttributes="Bold" TextColor="White" Placeholder="{x:Static m:Strings.PasswordPlaceHolder}" PlaceholderColor="#A55EB9" ClearButtonVisibility="WhileEditing" Text="{Binding Password, Mode=TwoWay}"/>
             <Button WidthRequest="200"
                     HeightRequest="50"
                     FontSize="22"
@@ -39,6 +39,7 @@
         Source="dhand_circle.png"
         Aspect="AspectFill"
         HorizontalOptions="Fill"
-        VerticalOptions="Fill" />
+        VerticalOptions="Fill"
+        InputTransparent="True" />
         </Grid>
 </ContentPage>

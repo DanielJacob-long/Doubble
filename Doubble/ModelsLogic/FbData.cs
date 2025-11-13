@@ -5,7 +5,7 @@ using Plugin.CloudFirestore;
 
 namespace Doubble.ModelsLogic
 {
-    partial class FbData : FbDataModel
+    public partial class FbData : FbDataModel
     {
         
         public override async void CreateUserWithEmailAndPasswordAsync(string email, string password, string name, Action<System.Threading.Tasks.Task> OnComplete)
@@ -16,12 +16,12 @@ namespace Doubble.ModelsLogic
         {
             await facl.SignInWithEmailAndPasswordAsync(email, password).ContinueWith(OnComplete);
         }
-        //public async void GetDocumentsWhereEqualTo(string collectonName, string fName, object fValue, Action<IQuerySnapshot> OnComplete)
-        //{
-        //    ICollectionReference cr = fdb.Collection(collectonName);
-        //    IQuerySnapshot qs = await cr.WhereEqualsTo(fName, fValue).GetAsync();
-        //    OnComplete(qs);
-        //}
+        public async void GetDocumentsWhereEqualTo(string collectonName, string fName, object fValue, Action<IQuerySnapshot> OnComplete)
+        {
+            ICollectionReference cr = fdb.Collection(collectonName);
+            IQuerySnapshot qs = await cr.WhereEqualsTo(fName, fValue).GetAsync();
+            OnComplete(qs);
+        }
         public override string IdentifyFireBaseError(Task task)
         {
             string message = task!.Exception!.InnerException!.Message!;

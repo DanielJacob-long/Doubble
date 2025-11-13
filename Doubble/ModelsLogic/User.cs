@@ -5,12 +5,13 @@ using Doubble.Models;
 
 namespace Doubble.ModelsLogic
 {
-    internal class User : UserModel
+    public partial class User : UserModel
     {
-        public override bool Login()
+        public override void Login()
         {
-            return true;
+            fbd.SignInWithEmailAndPasswordAsync(Email, Password, OnComplete);
         }
+
         public override void Register()
         {
             fbd.CreateUserWithEmailAndPasswordAsync(Email, Password, Name, OnComplete);
@@ -36,7 +37,7 @@ namespace Doubble.ModelsLogic
                 ShowAlert(Strings.CreateUserError);
         }
 
-        private string ReasonMsg(string msg)
+        public override string ReasonMsg(string msg)
         {
             int reasonIndex = msg.LastIndexOf(Strings.ErorReason);
             if (reasonIndex == -1)
@@ -44,7 +45,7 @@ namespace Doubble.ModelsLogic
             msg = msg.Substring(reasonIndex + Strings.ErorReason.Length);
             return msg;
         }
-        private void ShowAlert(string msg)
+        private static void ShowAlert(string msg)
         {
             MainThread.InvokeOnMainThreadAsync(() =>
             {

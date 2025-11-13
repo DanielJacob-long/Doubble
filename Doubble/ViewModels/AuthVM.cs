@@ -4,7 +4,7 @@ using System.Windows.Input;
 
 namespace Doubble.ViewModels
 {
-    internal class AuthVM : ObservableObject
+    public partial class AuthVM : ObservableObject
     {
         public ICommand NevToLoginCommand => new Command(NavToLogin);
 
